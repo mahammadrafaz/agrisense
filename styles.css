@@ -1,0 +1,234 @@
+/* ---------- Base Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(120deg, #e3f8ff 0%, #e2ffe5 100%);
+  min-height: 100vh;
+  color: #1c2826;
+  line-height: 1.6;
+  transition: background 0.4s;
+}
+
+/* ---------- Navigation ---------- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #21c485 60%, #1797b8 100%);
+  padding: 1.2em 2em;
+  color: #fff;
+  box-shadow: 0 2px 16px rgba(60, 150, 100, 0.07);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  font-size: 1.8em;
+  font-weight: 700;
+  letter-spacing: 2px;
+  gap: 12px;
+  color: #fff;
+  user-select: none;
+}
+
+.logo {
+  height: 50px; /* increased size for clarity */
+  width: auto;
+  object-fit: contain;
+  border-radius: 8px; /* smooth corners */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); /* subtle shadow */
+  background-color: white;
+  padding: 6px;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2em;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.08em;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.18s;
+}
+
+nav a:after {
+  content: '';
+  display: block;
+  height: 2px;
+  background: #21c485;
+  width: 0%;
+  transition: width 0.35s;
+  margin: 0 auto;
+}
+
+nav a:hover:after {
+  width: 100%;
+}
+
+/* ---------- Main & Cards ---------- */
+main {
+  max-width: 580px;
+  margin: 2em auto;
+  padding: 2.5em;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 6px 36px rgba(43, 160, 96, 0.11);
+}
+
+h2,
+h3 {
+  color: #1c8846;
+  padding-bottom: 0.3em;
+}
+
+.card {
+  background: #f6fff9;
+  border-radius: 14px;
+  box-shadow: 0 1px 16px rgba(20, 130, 80, 0.09);
+  padding: 1.5em;
+  margin-bottom: 2em;
+  animation: cardFade 0.8s;
+}
+
+@keyframes cardFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Forms ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1em;
+}
+
+label {
+  font-weight: 500;
+  color: #13804a;
+  padding-bottom: 2px;
+  letter-spacing: 0.05em;
+}
+
+input[type='text'],
+input[type='password'],
+input[type='number'],
+select {
+  padding: 0.7em;
+  border-radius: 6px;
+  border: 1.2px solid #b3e5c2;
+  font-size: 1em;
+  background: #eafcf3;
+  transition: border 0.18s;
+}
+
+input:focus,
+select:focus {
+  border-color: #21c485;
+  outline: none;
+}
+
+button {
+  background: linear-gradient(90deg, #21c485 0%, #1797b8 100%);
+  color: #fff;
+  padding: 0.9em;
+  font-size: 1.09em;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(33, 196, 133, 0.11);
+  cursor: pointer;
+  transition: background 0.28s, box-shadow 0.24s;
+  letter-spacing: 0.04em;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #1797b8 0%, #21c485 100%);
+  box-shadow: 0 6px 18px rgba(33, 196, 133, 0.17);
+}
+
+/* ---------- Info Containers ---------- */
+#weather-info {
+  font-size: 1.08em;
+  padding: 0.8em 0;
+}
+
+.page {
+  animation: cardFade 0.7s;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 900px) {
+  main {
+    padding: 1.3em;
+  }
+  nav {
+    padding: 1em;
+  }
+  .brand {
+    font-size: 1.3em;
+  }
+}
+@media (max-width: 600px) {
+  main {
+    max-width: 97vw;
+    margin: 1em;
+    padding: 1em;
+    border-radius: 10px;
+  }
+  nav {
+    flex-direction: column;
+    gap: 0.8em;
+    padding: 0.8em;
+  }
+  nav ul {
+    gap: 1em;
+    flex-direction: column;
+  }
+  .card {
+    padding: 1em;
+    border-radius: 10px;
+  }
+}
+
+/* ---------- Utility Classes ---------- */
+.text-center {
+  text-align: center;
+}
+.text-bold {
+  font-weight: bold;
+}
+.mt-2 {
+  margin-top: 1.7em;
+}
+
+/* ---------- Custom Scrollbar ---------- */
+body::-webkit-scrollbar {
+  width: 12px;
+  background: #eafcf3;
+}
+body::-webkit-scrollbar-thumb {
+  background: #21c485;
+  border-radius: 8px;
+}

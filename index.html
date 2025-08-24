@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgriSense — Smart Farming Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <div class="brand">
+      <img src="logo.jpeg" alt="AgriSense Logo" class="logo"  />
+    </div>
+    <ul id="nav-links">
+      <li><a href="#" onclick="showPage('dashboard')">Dashboard</a></li>
+      <li><a href="#" onclick="showPage('recommendations')">Recommendations</a></li>
+      <li><a href="#" onclick="showPage('settings')">Settings</a></li>
+      <li><a href="#" onclick="showPage('login')">Logout</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Login/Signup -->
+    <section id="login" class="page">
+      <h2>Login to AgriSense</h2>
+      <form id="login-form">
+        <input type="text" placeholder="Username" id="username" required />
+        <input type="password" placeholder="Password" id="password" required />
+        <button type="submit">Login</button>
+      </form>
+      <p>
+        New user?
+        <a href="#" onclick="showPage('signup')">Sign Up</a>
+      </p>
+    </section>
+
+    <section id="signup" class="page" style="display: none;">
+      <h2>Sign Up</h2>
+      <form id="signup-form">
+        <input type="text" placeholder="Username" id="new-username" required />
+        <input type="password" placeholder="Password" id="new-password" required />
+        <button type="submit">Sign Up</button>
+      </form>
+      <p>
+        Already have an account?
+        <a href="#" onclick="showPage('login')">Login</a>
+      </p>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="page" style="display: none;">
+      <h2>Welcome to AgriSense</h2>
+      <div class="card">
+        <h3>Soil & Crop Data</h3>
+        <form id="field-data-form">
+          <label>Crop Type:</label>
+          <select id="crop-type">
+            <option value="wheat">Wheat</option>
+            <option value="rice">Rice</option>
+            <option value="corn">Corn</option>
+            <option value="arecanut">Arecanut</option>
+            <option value="coconut">Coconut</option>
+            <option value="others">Others</option>
+          </select>
+
+          <label>Location:</label>
+          <input
+            type="text"
+            id="location"
+            placeholder="City/Region"
+            required
+          />
+
+          <button type="button" id="simulate-sensor">Simulate Soil Sensor Data</button>
+
+          <label>Soil pH (simulated):</label>
+          <input
+            type="number"
+            step="0.1"
+            min="3"
+            max="10"
+            id="soil-ph"
+            readonly
+            placeholder="Sensor reading"
+          />
+
+          <label>Soil Moisture % (simulated):</label>
+          <input
+            type="number"
+            step="1"
+            min="0"
+            max="100"
+            id="soil-moisture"
+            readonly
+            placeholder="Sensor reading"
+          />
+          <button type="submit">Get Recommendations</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Weather Forecast (Sample)</h3>
+        <div id="weather-info"></div>
+      </div>
+    </section>
+
+    <!-- Recommendations -->
+    <section id="recommendations" class="page" style="display: none;">
+      <h2>Recommendations</h2>
+      <div id="recommendations-output"></div>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings" class="page" style="display: none;">
+      <h2>Settings</h2>
+      <p>Optional: Link hardware sensors</p>
+      <button onclick="alert('Sensor connection not implemented in demo.')">
+        Connect Arduino/ESP32
+      </button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
